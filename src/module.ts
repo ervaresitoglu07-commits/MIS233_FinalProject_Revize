@@ -6,35 +6,46 @@ export const plugin = new PanelPlugin<SimpleOptions>(SimplePanel).setPanelOption
   return builder
     .addTextInput({
       path: 'text',
-      name: 'Simple text option',
-      description: 'Description of panel option',
-      defaultValue: 'Default value of text input option',
+      name: 'Alt Metin',
+      description: 'Panelin altında görünecek metin',
+      defaultValue: 'MIS233 Final Projesi',
+    })
+    .addColorPicker({
+      path: 'circleColor',
+      name: 'Daire Rengi',
+      defaultValue: 'blue',
+    })
+    .addTextInput({
+      path: 'apiId',
+      name: 'REST API Veri ID',
+      description: 'Çekilecek verinin ID numarasını girin (Örn: 1-100)',
+      defaultValue: '1',
+    })
+    .addBooleanSwitch({
+      path: 'showBorder',
+      name: 'Kenarlık Göster',
+      defaultValue: false,
+    })
+    .addBooleanSwitch({
+      path: 'showAIAnalysis',
+      name: 'AI Veri Analizini Göster',
+      defaultValue: false,
     })
     .addBooleanSwitch({
       path: 'showSeriesCount',
-      name: 'Show series counter',
-      defaultValue: false,
+      name: 'Veri Bilgisini Göster',
+      defaultValue: true,
     })
     .addRadio({
       path: 'seriesCountSize',
       defaultValue: 'sm',
-      name: 'Series counter size',
+      name: 'Yazı Boyutu',
       settings: {
         options: [
-          {
-            value: 'sm',
-            label: 'Small',
-          },
-          {
-            value: 'md',
-            label: 'Medium',
-          },
-          {
-            value: 'lg',
-            label: 'Large',
-          },
+          { value: 'sm', label: 'Küçük' },
+          { value: 'md', label: 'Orta' },
+          { value: 'lg', label: 'Büyük' },
         ],
       },
-      showIf: (config) => config.showSeriesCount,
     });
 });
